@@ -1,6 +1,7 @@
 const socket = io();
 
 // --- DOM Elements ---
+const leaderboard = document.getElementById('leaderboard');
 const loginDiv = document.getElementById('login');
 const nicknameInput = document.getElementById('nicknameInput');
 const findGameBtn = document.getElementById('findGameBtn');
@@ -70,4 +71,18 @@ socket.on('gameOver', ({ winner }) => {
         gameInfo.innerText = `${winner} wins!`;
     }
     // We'll add a "Play Again" button later
+});
+
+socket.on('leaderboardUpdate', (scores) => {
+    leaderboard.innerHTML = ''; // Clear the list
+
+    // Sort scores from highest to lowest
+    const sortedScores = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+
+    // Create and append list items
+    sortedScores.forEach(([nickname, score]) => {
+        const li = document.createElement('li');
+        li.innerText = `${nickname}: ${score} wins`;
+        leaderboard.appendChild(li);
+    });
 });
